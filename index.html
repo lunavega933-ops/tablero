@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.5">
+<title>Tabla de Comunicación</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.item {
+  border: 3px solid transparent;
+  border-radius: 10px;
+  text-align: center;
+  padding: 1px;
+}
+
+.item img {
+  width: 100%;
+  max-height: 150px;
+}
+
+.item.active {
+  border-color: blue;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Tabla de Comunicación</h2>
+
+<div class="grid">
+
+<!-- FILA 1 -->
+<div class="item" onclick="hablar(this,'Yo')"><img src="yo.png"></div>
+<div class="item" onclick="hablar(this,'Quiero')"><img src="quiero.png"></div>
+<div></div>
+
+<!-- FILA 2 -->
+<div class="item" onclick="hablar(this,'Sí')"><img src="si.png"></div>
+
+<div class="vacio"></div>
+
+<div class="item" onclick="hablar(this,'No')"><img src="no.png"></div>
+<div></div>
+
+<div class="vacio"></div>
+
+<!-- FILA 3 -->
+
+<div class="vacio"></div>
+
+<div class="item" onclick="hablar(this,'ayuda')"><img src="ayuda.png"></div>
+<div class="item" onclick="hablar(this,'beber')"><img src="beber.png"></div>
+<div class="item" onclick="hablar(this,'comer')"><img src="comer.png"></div>
+
+<!-- FILA 4 -->
+<div class="item" onclick="hablar(this,'dormir')"><img src="dormir.png"></div>
+<div class="item" onclick="hablar(this,'jugar')"><img src="jugar.png"></div>
+<div class="item" onclick="hablar(this,'pipí')"><img src="pipi.png"></div>
+
+<!-- FILA 5 -->
+<div class="item" onclick="hablar(this,'caca')"><img src="caca.png"></div>
+<div class="item" onclick="hablar(this,'cepillar')"><img src="cepillar.png"></div>
+<div class="item" onclick="hablar(this,'lavar manos')"><img src="lavar_manos.png"></div>
+
+</div>
+
+<script>
+function hablar(el, texto){
+  document.querySelectorAll('.item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+
+  let voz = new SpeechSynthesisUtterance(texto);
+  voz.lang = 'es-ES';
+  speechSynthesis.speak(voz);
+}
+</script>
+
+</body>
+</html>
